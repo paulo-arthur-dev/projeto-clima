@@ -1,6 +1,8 @@
+// URls das APIs
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 
+// "Dicionário" para códigos de clima
 const weatherDescriptions = {
   0: 'Ceu limpo',
   1: 'Principalmente limpo',
@@ -25,10 +27,12 @@ const weatherDescriptions = {
   99: 'Trovoadas fortes',
 }
 
+// Retorna o texto correspondente do código de clima
 function getWeatherDescription(code) {
-  return weatherDescriptions[code] ?? 'Condicao desconhecida'
+  return weatherDescriptions[code] ?? 'Condicao desconhecida' // se o valor da esquerda for null ou undefined, usará o valor da direita
 }
 
+// Retorna o nome do local formatado
 function formatLocation(location) {
   const region = location.admin1 ? `${location.admin1}, ` : ''
   const country = location.country ? ` - ${location.country}` : ''
@@ -36,6 +40,7 @@ function formatLocation(location) {
   return `${location.name}, ${region}${location.country_code}${country}`
 }
 
+// Monta a URL para fazer a busca
 function buildForecastUrl(location) {
   const params = new URLSearchParams({
     latitude: location.latitude,
@@ -50,6 +55,7 @@ function buildForecastUrl(location) {
   return `${FORECAST_URL}?${params.toString()}`
 }
 
+// Normaliza os dados vindos da API para objetos mais fáceis de manipular
 function normalizeWeatherData(location, forecast) {
   const daily = forecast.daily.time.map((date, index) => ({
     date,
@@ -73,6 +79,8 @@ function normalizeWeatherData(location, forecast) {
   }
 }
 
+
+// Faz a busca na API, faz a verificação de respostas e retorna os dados normalizados
 export async function getWeatherByCity(city) {
   const searchParams = new URLSearchParams({
     name: city,
