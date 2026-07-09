@@ -1,58 +1,16 @@
-import './App.css'
-import { useEffect, useState } from 'react'
+import SearchBar from './components/SearchBar'
 import CurrentWeather from './components/CurrentWeather'
 import ForecastList from './components/ForecastList'
-import SearchBar from './components/SearchBar'
 import StatusMessage from './components/StatusMessage'
-import { getWeatherByCity } from './services/weatherApi'
+import './App.css'
 
-const DEFAULT_CITY = 'Sao Paulo'
+import { useWeather } from './hook/useWeather'
+
+const DEFAULT_CITY = 'Rio de Janeiro'
 
 function App() {
-  const [weather, setWeather] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  async function loadWeather(city) {
-    try {
-      setIsLoading(true)
-      setError('')
-
-      const data = await getWeatherByCity(city)
-
-      setWeather(data)
-    } catch (error) {
-      setWeather(null)
-      setError(error.message)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    let isActive = true
-
-    getWeatherByCity(DEFAULT_CITY)
-      .then((data) => {
-        if (isActive) {
-          setWeather(data)
-        }
-      })
-      .catch((error) => {
-        if (isActive) {
-          setError(error.message)
-        }
-      })
-      .finally(() => {
-        if (isActive) {
-          setIsLoading(false)
-        }
-      })
-
-    return () => {
-      isActive = false
-    }
-  }, [])
+  
+  const {weather, isLoading, error, loadWeather} = useWeather(DEFAULT_CITY)
 
   return (
     <main className="app">

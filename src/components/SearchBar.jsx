@@ -27,7 +27,7 @@ function SearchBar({ onSearch, isLoading }) {
           type="search"
           value={city}
           onChange={(event) => setCity(event.target.value)}
-          placeholder="Ex: Sao Paulo"
+          placeholder="Ex: Rio de Janeiro"
           disabled={isLoading}
         />
         <button type="submit" disabled={isLoading || !city.trim()}>
