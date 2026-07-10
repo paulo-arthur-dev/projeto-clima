@@ -4,8 +4,8 @@ function ForecastList({ forecast }) {
   return (
     <section className="forecast" aria-labelledby="forecast-title">
       <div className="section-heading">
-        <p className="eyebrow">Proximos dias</p>
-        <h2 id="forecast-title">Previsao</h2>
+        <p className="eyebrow">Próximos dias</p>
+        <h2 id="forecast-title">Previsão</h2>
       </div>
 
       <div className="forecast__grid">

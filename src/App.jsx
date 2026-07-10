@@ -17,8 +17,7 @@ function App() {
       <section className="dashboard">
         <header className="dashboard__header">
           <div>
-            <p className="eyebrow">Dashboard de clima</p>
-            <h1>Confira a previsao do tempo</h1>
+            <h1>Confira a previsão do tempo</h1>
           </div>
           <SearchBar onSearch={loadWeather} isLoading={isLoading} />
         </header>

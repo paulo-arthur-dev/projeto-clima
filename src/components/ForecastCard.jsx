@@ -1,3 +1,5 @@
+import WeatherIcon from "../util/weatherIcons"
+
 function formatWeekday(date) {
   return new Intl.DateTimeFormat('pt-BR', {
     weekday: 'short',
@@ -7,10 +9,19 @@ function formatWeekday(date) {
 }
 
 function ForecastCard({ forecast }) {
+  
   return (
     <article className="forecast-card">
-      <h3>{formatWeekday(forecast.date)}</h3>
+      
+      <div className="forecast-card__header">
+        <h3>{formatWeekday(forecast.date)}</h3>
+        <WeatherIcon className="forecast-card__icon" 
+        code={forecast.weatherCode}
+        />
+      </div>
+      
       <p>{forecast.description}</p>
+      
       <div className="forecast-card__temperatures">
         <strong>{forecast.maxTemperature}°</strong>
         <span>{forecast.minTemperature}°</span>

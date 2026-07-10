@@ -4,7 +4,7 @@ const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 
 // "Dicionário" para códigos de clima
 const weatherDescriptions = {
-  0: 'Ceu limpo',
+  0: 'Céu limpo',
   1: 'Principalmente limpo',
   2: 'Parcialmente nublado',
   3: 'Nublado',
