@@ -8,9 +8,7 @@ function SearchBar({ onSearch, isLoading }) {
 
     const trimmedCity = city.trim()
 
-    if (!trimmedCity) {
-      return
-    }
+    if (!trimmedCity) return
 
     onSearch(trimmedCity)
     setCity('')

@@ -71,7 +71,7 @@
 .search-bar button {
   padding: 0 18px;
   color: #ffffff;
-  background: #2457c5;
+  background: #2497c5;
   font-weight: 800;
 }
 
@@ -95,6 +95,18 @@
   gap: 28px;
   align-items: center;
   padding: 28px;
+}
+
+.current-weather__visual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.current-weather__icon {
+  width: 110px;
+  height: 110px;
+  color: #58aee0;
 }
 
 .current-weather h2,
@@ -165,10 +177,23 @@
   background: #f8fafc;
 }
 
+.forecast-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .forecast-card h3 {
   color: #111827;
   font-size: 1rem;
   text-transform: capitalize;
+}
+
+.forecast-card__icon {
+  width: 42px;
+  height: 42px;
+  color: #58aee0;
 }
 
 .forecast-card p {
