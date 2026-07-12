@@ -9,8 +9,8 @@ import { useWeather } from './hook/useWeather'
 const DEFAULT_CITY = 'Rio de Janeiro'
 
 function App() {
-  
-  const {weather, isLoading, error, loadWeather} = useWeather(DEFAULT_CITY)
+
+  const { weather, isLoading, error, loadWeather } = useWeather(DEFAULT_CITY)
 
   return (
     <main className="app">
@@ -37,7 +37,14 @@ function App() {
             <ForecastList forecast={weather.daily} />
           </div>
         )}
+
+        <footer>
+          <p>&copy; Paulo Arthur Dev</p>
+        </footer>
+        
       </section>
+
+
     </main>
   )
 }
