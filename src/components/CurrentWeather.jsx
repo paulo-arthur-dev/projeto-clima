@@ -1,5 +1,7 @@
 import WeatherIcon from "../util/weatherIcons"
 
+// `location` é o nome já formatado pela camada de serviço.
+// `current` contém os dados atuais normalizados da API.
 function CurrentWeather({ current, location }) {
 
   return (
@@ -11,6 +13,8 @@ function CurrentWeather({ current, location }) {
       </div>
 
       <div className="current-weather__visual">
+        
+        {/* Seleciona o ícone visual equivalente ao código meteorológico da API */}
         <WeatherIcon className="current-weather__icon" 
         code={current.weatherCode}
         />

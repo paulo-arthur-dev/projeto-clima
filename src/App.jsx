@@ -6,10 +6,12 @@ import './App.css'
 
 import { useWeather } from './hook/useWeather'
 
+// Cidade carregada automaticamente na primeira exibição da aplicação
 const DEFAULT_CITY = 'Rio de Janeiro'
 
 function App() {
   
+  // Hook que concentra os dados, estados e a função de busca da previsão
   const {weather, isLoading, error, loadWeather} = useWeather(DEFAULT_CITY)
 
   return (
@@ -22,6 +24,7 @@ function App() {
           <SearchBar onSearch={loadWeather} isLoading={isLoading} />
         </header>
 
+        {/* Exibe feedback enquanto a requisição à API está em andamento. */}
         {isLoading && (
           <StatusMessage
             title="Carregando previsao"
@@ -29,8 +32,10 @@ function App() {
           />
         )}
 
+        {/* Exibe a mensagem retornada pelo hook caso a busca falhe. */}
         {error && <StatusMessage title="Ops, algo deu errado" message={error} />}
 
+        {/* Só renderiza a previsão quando os dados existem e o carregamento terminou. */}
         {weather && !isLoading && (
           <div className="dashboard__content">
             <CurrentWeather current={weather.current} location={weather.location} />
