@@ -9,6 +9,9 @@ function ForecastList({ forecast }) {
       </div>
 
       <div className="forecast__grid">
+        
+        {/* Percorre os dias da previsão e cria um card para cada um
+        A data é usada como chave por ser única em uma mesma previsão */}
         {forecast.map((day) => (
           <ForecastCard key={day.date} forecast={day} />
         ))}
