@@ -1,16 +1,25 @@
-# React + Vite
+# Dashboard de Clima ⛅️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto desenvolvido com o objetivo de praticar conceitos de React em um app simples e funcional de previsão do tempo.
 
-Currently, two official plugins are available:
+O foco do projeto foi trabalhar componentização, hooks e custom hooks, consumo de API, estados de carregamento/erro e organização básica de uma aplicação React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
 
-## React Compiler
+- React
+- HTML
+- CSS
+- JavaScript
+- Vite
+- API da Open-Meteo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Busca de clima por cidade.
+- Carregamento automático de uma cidade inicial (Rio de Janeiro).
+- Exibicao do clima atual com temperatura, sensação térmica, umidade e vento.
+- Exibição da previsão dos próximos dias.
+- Ícones visuais de clima de acordo com o código retornado pela API.
+- Tratamento de carregamento durante a busca.
+- Tratamento de erro para cidade não encontrada ou falha na API.
+- Layout responsivo para desktop e mobile.
