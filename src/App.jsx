@@ -11,6 +11,7 @@ const DEFAULT_CITY = 'Rio de Janeiro'
 
 function App() {
   
+  // Hook que concentra os dados, estados e a função de busca da previsão
   const {weather, isLoading, error, loadWeather} = useWeather(DEFAULT_CITY)
 
   return (
